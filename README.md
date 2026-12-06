@@ -8,7 +8,7 @@
 
 The AI Absorption Test is an open-source framework for stress-testing product ideas against rapid AI progress **and redesigning them around what AI cannot easily commoditize**.
 
-**Current framework version:** `v0.2.1`  
+**Current framework version:** `v0.3.0`  
 **License:** MIT  
 **Maintainer:** [@engmjeed](https://github.com/engmjeed)
 
@@ -18,7 +18,15 @@ The AI Absorption Test is an open-source framework for stress-testing product id
 
 The framework is model-agnostic. It does not try to predict which vendor ships which feature. It asks whether the product owns durable value outside generic model capability.
 
-## v0.2.1: Canonical terminology
+## v0.3.0: Who absorbs, who can switch it off, and where to build
+
+Three additions. None changes a dimension, a weight, or a verdict band, so v0.2.1 scores stay comparable.
+
+- **Absorber Map — من الذي قد يبتلع المنتج؟** "AI" is not one absorber. Every Full test now names who could take the product's value: a general model or assistant, a platform or channel owner, an incumbent product that bundles the feature, or the customer's own agents.
+- **Critical Dependency — الاعتماد الحرج على طرف واحد.** Reported next to the verdict: can one party the product does not control switch off, reprice, or replace its core? A Severe value rules out `build_as_is`. See [Example 04](./examples/04-agent-on-rented-channel.md).
+- **Discovery — وضع الاستكشاف.** A third mode for founders who are looking for a space to build in rather than scoring a product.
+
+## Canonical terminology
 
 The framework uses one fixed set of English and Arabic product terms. Arabic labels are written for product-management clarity rather than literal translation.
 
@@ -77,6 +85,12 @@ Fast first-pass discussion. No artificial 100-point score.
 
 - [العربية — Full Prompt](./PROMPT_AR.md)
 - [English — Full Prompt](./PROMPT_EN.md)
+
+### 🧭 Discovery — find a space to build in
+For founders without a product yet. Generates candidate spaces and screens them through three gates. No 100-point score.
+
+- [العربية — Discovery](./DISCOVERY_AR.md)
+- [English — Discovery](./DISCOVERY_EN.md)
 
 ## Agent Skill
 

@@ -1,5 +1,5 @@
 # The AI Absorption Test
-## Full English Edition — v0.2.1
+## Full English Edition — v0.3.0
 
 Act as a critical product analyst, not a cheerleader.
 
@@ -33,6 +33,17 @@ Before scoring:
 - identify only critical unknowns that could materially change the score;
 - score the current product, not a hypothetical future moat;
 - do not double-count one advantage across multiple dimensions without a distinct mechanism.
+
+## Absorber Map
+
+"AI" is not one absorber. Before scoring, name each party that could take the product's value, because each calls for a different defence. Consider all four types and write "not applicable" where one does not apply:
+
+- **General model or assistant** — the core job becomes a native capability of a general model.
+- **Platform or channel owner** — the company that owns the surface the product lives on ships the same job itself or closes the door.
+- **Incumbent product that bundles the feature** — a product the customer already pays for adds the job as a feature.
+- **The customer's own agents** — the customer assembles the job in-house from general agents and their own data.
+
+For each: what it would absorb, likelihood (low / medium / high), and the evidence. The Absorber Map informs the reasons, the biggest risk, and the Survival Design. It does not change any dimension score.
 
 ## Scoring
 
@@ -77,6 +88,16 @@ Use exactly one of these verdict labels:
 
 The score is a consistency tool, not mathematical truth. State confidence: low / medium / high.
 
+## Critical Dependency
+
+Next to the verdict, answer: can one party the product does not control switch off, reprice, or replace the product's core? Look at the model provider, the channel or host platform, a marketplace, a single data source, and a single licence.
+
+- **None** — no single party holds that power, or every such supplier is replaceable without rebuilding the product.
+- **Present** — one party holds that power, but it has no competing product and a workable alternative exists.
+- **Severe** — one party holds that power and either competes with the product or leaves no workable alternative.
+
+Name the party and say what it could do. Critical Dependency never adds or removes points. Dimension 7 scores model and provider dependence only; every other dependency is reported here.
+
 ---
 
 # Survival Design
@@ -120,12 +141,16 @@ Choose one:
 - `redesign_before_building`
 - `do_not_build_as_is`
 
+If Critical Dependency is **Severe**, do not choose `build_as_is`, whatever the score, and say what would lower the dependency.
+
+When the founder's or team's background is known, add a **Founder–Moat Fit** line under Time to Moat: Strong / Partial / Weak / Unknown, with one line of reason. Do not guess a background that was not given.
+
 ## Final output
 
 Return:
 1. Product summary
-2. Observed facts vs assumptions
-3. Score X/100, fixed verdict, confidence
+2. Observed facts vs assumptions, then the Absorber Map
+3. Score X/100, fixed verdict, confidence, Critical Dependency
 4. Dimension table using the canonical dimension labels, with score, weight, weighted score, reason
 5. Exactly three reasons for the verdict
 6. Biggest absorption risk

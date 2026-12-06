@@ -1,5 +1,5 @@
 # Scoring Rubric
-## The AI Absorption Test — v0.2.1
+## The AI Absorption Test — v0.3.0
 
 The Full test uses eight weighted dimensions totaling 100 points.
 
@@ -17,6 +17,7 @@ Canonical user-facing terminology is defined in [TERMINOLOGY.md](./TERMINOLOGY.m
 4. **Distribution, community, data, or network effects count only when they exist or have a concrete mechanism for compounding.**
 5. **Unknown evidence lowers confidence; it does not automatically justify a high or neutral score.**
 6. Distinguish **observed facts** from **assumptions** in the final report.
+7. **The Absorber Map and Critical Dependency never add or remove points.** They inform the reasons, the biggest absorption risk, and the Build Decision. Dimensions, weights, and verdict bands are unchanged since v0.2.1, so scores stay comparable across versions.
 
 ## 1. Absorption Resistance — مقاومة الابتلاع — weight 20
 
@@ -74,6 +75,8 @@ Canonical user-facing terminology is defined in [TERMINOLOGY.md](./TERMINOLOGY.m
 | 2 | Models are replaceable only with meaningful degradation or rework. |
 | 4 | Models are commodity suppliers; the core product value exists independently of any one model or provider. |
 
+This dimension covers the model and its provider only. Dependence on a channel, host platform, marketplace, or single data source is reported as **Critical Dependency** below.
+
 ## 8. Defensive Path — مسار بناء الحاجز التنافسي — weight 10
 
 Evaluate:
@@ -94,5 +97,17 @@ Evaluate:
 | 60–79.9 | `needs_stronger_defensibility` | 🟡 Needs stronger defensibility | 🟡 يحتاج دفاعية أقوى |
 | 40–59.9 | `at_risk_of_absorption` | 🟠 At risk of absorption | 🟠 معرض للابتلاع |
 | 0–39.9 | `likely_to_be_absorbed` | 🔴 Likely to be absorbed | 🔴 غالبًا سيُبتلع |
+
+## Critical Dependency — الاعتماد الحرج على طرف واحد — not scored
+
+Ask whether one party the product does not control can switch off, reprice, or replace the product's core. Report the value next to the verdict.
+
+| Value | العربية الرسمية | Anchor |
+|---|---|---|
+| None | لا يوجد | No single party holds that power, or every such supplier is replaceable without rebuilding the product. |
+| Present | موجود | One party holds that power, but it has no competing product and a workable alternative exists. |
+| Severe | حرج | One party holds that power and either competes with the product or leaves no workable alternative. |
+
+A **Severe** value rules out the `build_as_is` decision, whatever the score.
 
 The score improves consistency. It is not mathematical certainty.

@@ -1,5 +1,5 @@
 {
-  "framework_version": "0.2.1",
+  "framework_version": "0.3.0",
   "product_summary": "A vertical compliance workflow that uses AI to review documents, but owns approvals, audit history, permissions, and execution records.",
   "observed_facts": [
     "The product stores approval history and user permissions.",
@@ -9,9 +9,20 @@
     "Customers treat the approval history as operationally important.",
     "The workflow is used repeatedly rather than for one-time analysis."
   ],
+  "absorber_map": [
+    {"absorber":"general_model","absorbs":["document summarization","classification","draft recommendations"],"likelihood":"high","evidence":"These are generic model capabilities today."},
+    {"absorber":"platform_or_channel_owner","absorbs":[],"likelihood":"not_applicable","evidence":"The product runs as its own application, not inside a surface owned by another company."},
+    {"absorber":"incumbent_suite","absorbs":["document review inside a compliance suite the customer already uses"],"likelihood":"medium","evidence":"Assumption: an incumbent suite can add AI review, but would not hold this customer's approval history."},
+    {"absorber":"customer_agents","absorbs":["first-pass document review"],"likelihood":"medium","evidence":"Assumption: internal agents can read documents but do not replace an accountable approval record."}
+  ],
   "score": 87.5,
   "verdict": "grows_with_ai",
   "confidence": "medium",
+  "critical_dependency": {
+    "status": "none",
+    "parties": [],
+    "explanation": "The model is a replaceable supplier and the product does not live inside a surface owned by another company."
+  },
   "dimensions": [
     {"id":"absorption_resistance","score":4,"weight":20,"weighted_score":20,"reason":"AI can commoditize document analysis but not the authoritative approval and audit state."},
     {"id":"ai_growth_alignment","score":4,"weight":15,"weighted_score":15,"reason":"Better models improve review quality without eliminating the compliance workflow."},

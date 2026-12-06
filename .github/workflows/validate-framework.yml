@@ -47,6 +47,8 @@ jobs:
           test -f PRINCIPLES.md
           test -f PROMPT_AR.md
           test -f PROMPT_EN.md
-          grep -q 'framework_version: "0.2.1"' SKILL.md
+          test -f DISCOVERY_AR.md
+          test -f DISCOVERY_EN.md
+          grep -q 'framework_version: "0.3.0"' SKILL.md
           grep -q 'Canonical Terminology' TERMINOLOGY.md
           grep -q 'The AI Absorption Test' README.md

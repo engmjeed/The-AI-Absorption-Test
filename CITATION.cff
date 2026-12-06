@@ -6,8 +6,8 @@ authors:
   - family-names: "Falah"
     given-names: "Abdulmajeed"
     alias: "engmjeed"
-version: "0.2.1"
-date-released: "2026-09-03"
+version: "0.3.0"
+date-released: "2026-12-06"
 license: MIT
 repository-code: "https://github.com/engmjeed/The-AI-Absorption-Test"
 url: "https://github.com/engmjeed/The-AI-Absorption-Test"

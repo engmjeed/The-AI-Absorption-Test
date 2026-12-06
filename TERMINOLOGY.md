@@ -1,5 +1,5 @@
 # Canonical Terminology
-## The AI Absorption Test — v0.2.1
+## The AI Absorption Test — v0.3.0
 
 This file is the language source of truth for the framework.
 
@@ -44,6 +44,54 @@ The goal is not literal translation. The Arabic terms should read like product-m
 | **Build Decision** | **قرار البناء** |
 | **Decisive Question** | **السؤال الحاسم** |
 
+## Diagnosis context terms
+
+These terms describe who absorbs the product and who can switch it off. They are reported next to the score. They never add or remove points.
+
+| Canonical English | العربية الرسمية |
+|---|---|
+| **Absorber Map** | **من الذي قد يبتلع المنتج؟** |
+| **Critical Dependency** | **الاعتماد الحرج على طرف واحد** |
+| **Founder–Moat Fit** | **قدرة المؤسس على بناء الحاجز** |
+
+### Absorber types
+
+| Machine value | Canonical English | العربية الرسمية |
+|---|---|---|
+| `general_model` | **General model or assistant** | **نموذج أو مساعد عام** |
+| `platform_or_channel_owner` | **Platform or channel owner** | **مالك المنصة أو القناة** |
+| `incumbent_suite` | **Incumbent product that bundles the feature** | **منتج قائم يضم الميزة** |
+| `customer_agents` | **The customer's own agents** | **وكلاء العميل نفسه** |
+
+Likelihood is stated as `low` / `medium` / `high` — **منخفض** / **متوسط** / **مرتفع**.
+
+### Critical Dependency values
+
+| Machine value | Canonical English | العربية الرسمية |
+|---|---|---|
+| `none` | **None** | **لا يوجد** |
+| `present` | **Present** | **موجود** |
+| `severe` | **Severe** | **حرج** |
+
+### Founder–Moat Fit values
+
+| Machine value | Canonical English | العربية الرسمية |
+|---|---|---|
+| `strong` | **Strong** | **قوية** |
+| `partial` | **Partial** | **جزئية** |
+| `weak` | **Weak** | **ضعيفة** |
+| `unknown` | **Unknown** | **غير معروفة** |
+
+## Discovery mode terms
+
+| Canonical English | العربية الرسمية |
+|---|---|
+| **Discovery** | **وضع الاستكشاف** |
+| **Candidate space** | **مساحة مرشحة** |
+| **The three gates** | **البوابات الثلاث** |
+| **Who serves this space today?** | **من يخدم هذه المساحة اليوم؟** |
+| **Cheapest kill test** | **أرخص اختبار قد يُسقط الفكرة** |
+
 ## Fixed verdicts
 
 These four verdict labels are fixed and must be used exactly.
@@ -69,6 +117,9 @@ Avoid inconsistent or literal alternatives such as:
 - النواة الدفاعية → use **ما الذي يصعب استبداله؟**
 - الزمن حتى الـMoat → use **الوقت اللازم لبناء حاجز تنافسي**
 - تصميم النجاة → use **إعادة تصميم المنتج للبقاء**
+- خريطة المبتلعين → use **من الذي قد يبتلع المنتج؟**
+- مفتاح الإيقاف / خطر المنصة → use **الاعتماد الحرج على طرف واحد**
+- ملاءمة المؤسس → use **قدرة المؤسس على بناء الحاجز**
 
 ## Consistency rule for contributors and agents
 

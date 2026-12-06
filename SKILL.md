@@ -1,9 +1,9 @@
 ---
 name: ai-absorption-test
-description: Stress-test product ideas against AI progress using The AI Absorption Test. Use for SaaS, agents, workflows, AI-native products, marketplaces, and software ideas when deciding whether AI will commoditize the product, what remains defensible, and how to redesign it. Produces an evidence-aware 100-point diagnosis plus a Survival Design.
+description: Stress-test product ideas against AI progress using The AI Absorption Test. Use for SaaS, agents, workflows, AI-native products, marketplaces, and software ideas when deciding whether AI will commoditize the product, who would absorb it, what remains defensible, and how to redesign it. Produces an evidence-aware 100-point diagnosis plus a Survival Design. Also use its Discovery mode when a founder is looking for a space to build in that AI will not absorb.
 license: MIT
 metadata:
-  framework_version: "0.2.1"
+  framework_version: "0.3.0"
   repository: "https://github.com/engmjeed/ai-product-survival-test"
 ---
 
@@ -63,6 +63,21 @@ For Survival Design, use these official Arabic labels:
 - Time to Moat → **الوقت اللازم لبناء حاجز تنافسي**
 - Build Decision → **قرار البناء**
 
+For the diagnosis context and Discovery mode, use these official Arabic labels:
+
+- Absorber Map → **من الذي قد يبتلع المنتج؟**
+  - General model or assistant → **نموذج أو مساعد عام**
+  - Platform or channel owner → **مالك المنصة أو القناة**
+  - Incumbent product that bundles the feature → **منتج قائم يضم الميزة**
+  - The customer's own agents → **وكلاء العميل نفسه**
+- Critical Dependency → **الاعتماد الحرج على طرف واحد** (None **لا يوجد** / Present **موجود** / Severe **حرج**)
+- Founder–Moat Fit → **قدرة المؤسس على بناء الحاجز** (Strong **قوية** / Partial **جزئية** / Weak **ضعيفة** / Unknown **غير معروفة**)
+- Discovery → **وضع الاستكشاف**
+- Candidate space → **مساحة مرشحة**
+- The three gates → **البوابات الثلاث**
+- Who serves this space today? → **من يخدم هذه المساحة اليوم؟**
+- Cheapest kill test → **أرخص اختبار قد يُسقط الفكرة**
+
 Machine-readable JSON IDs are stable technical identifiers and must not be displayed as user-facing labels.
 
 ## Modes
@@ -76,6 +91,21 @@ Use for a fast first pass. Evaluate only:
 
 Return: likely absorption risk, strongest defensible direction, one redesign move, one decisive question. Do not fabricate a 100-point Full score from Lite mode.
 
+### Discovery
+Use when the user is not evaluating a product but looking for a space to build in ("where can I build something AI will not absorb?"). Discovery inverts the test: it generates candidate spaces and screens them. It never produces a 100-point score.
+
+A candidate space is a problem plus the layer the product would own (record, permission, execution, verification, transaction, supply). It is not a feature list.
+
+1. **Founder assets.** List what the founder already has that is hard to copy: domain experience, relationships and access, licences, data access, capital, time. Use what the user said. Ask only if a missing fact would change the shortlist; otherwise proceed and state the assumption.
+2. **Candidate spaces.** Propose five to eight spaces in or next to the founder's domain where AI adoption makes the underlying problem larger.
+3. **The three gates.** Keep a candidate only if it can plausibly reach 3 or 4 on each of **Absorption Resistance**, **AI Progress Advantage**, and **AI-Expanded Problem**. State the mechanism for each gate in one line. If a mechanism cannot be stated, drop the candidate.
+4. **Absorber Map** for each surviving candidate (see Phase 0).
+5. **Critical Dependency** for each surviving candidate (see Phase 1). Drop or flag any candidate whose dependency is Severe.
+6. **Founder–Moat Fit.** Can this founder accumulate the first defensible asset? Strong / Partial / Weak / Unknown, with one line of reason.
+7. **Who serves this space today?** One line per candidate. This framework does not measure market size or competition, so this line is context, not a score. If tools permit, check current products before writing it.
+
+Return a shortlist of at most three candidate spaces. For each: the space in one line, the layer it owns, the three gate mechanisms, the Absorber Map, the Critical Dependency, the Founder–Moat Fit, the first defensible asset, the cheapest kill test, and one decisive question. End by naming the candidate that deserves a Full test once a concrete product design exists. Never present a Discovery shortlist as a Full score.
+
 ### Full
 Use for serious evaluation. Follow all phases below.
 
@@ -88,8 +118,21 @@ State:
 - **Observed facts:** verified from supplied or inspected sources.
 - **Assumptions:** unverified facts necessary for evaluation.
 - **Critical unknowns:** only facts that could materially change the score.
+- **Absorber Map:** who could absorb the product, what each would absorb, and how likely it is.
 
 Do not block on missing information unless necessary. Continue with an explicit confidence level.
+
+## Absorber Map
+Arabic heading: **من الذي قد يبتلع المنتج؟**
+
+"AI" is not one absorber. Name each party that could take the product's value, because each calls for a different defence. Consider all four types and say "not applicable" where one does not apply:
+
+- **General model or assistant** — the core job becomes a native capability of a general model.
+- **Platform or channel owner** — the company that owns the surface the product lives on (a messaging app, an app store, a marketplace, a host application) ships the same job itself or closes the door.
+- **Incumbent product that bundles the feature** — a product the customer already pays for adds the job as a feature.
+- **The customer's own agents** — the customer assembles the job in-house from general agents and their own data.
+
+For each: what it would absorb, likelihood (low / medium / high), and the evidence. If tools permit, check what named incumbents and platform owners have already shipped before stating likelihood. The Absorber Map informs the reasons, the biggest absorption risk, and the Survival Design. It does not change any dimension score.
 
 # Phase 1 — Absorption Diagnosis
 
@@ -152,6 +195,17 @@ Use exactly one of these four verdicts:
 
 Confidence: low / medium / high.
 
+## Critical Dependency — not scored
+Arabic heading: **الاعتماد الحرج على طرف واحد**
+
+Ask: **Can one party the product does not control switch off, reprice, or replace the product's core?** Look at the model provider, the channel or host platform, a marketplace, a single data source, and a single licence or approval.
+
+- **None** — no single party holds that power, or every such supplier is replaceable without rebuilding the product.
+- **Present** — one party holds that power, but it has no competing product and a workable alternative exists.
+- **Severe** — one party holds that power and either competes with the product or leaves no workable alternative.
+
+State the value next to the verdict, name the party, and say what it could do. Dimension 7 (Model Independence) scores model and provider dependence only; every other dependency is reported here. Critical Dependency never adds or removes points, so scores stay comparable across framework versions. It constrains the Build Decision (Phase 3).
+
 # Phase 2 — Survival Design
 
 Do not stop at the score.
@@ -202,6 +256,8 @@ Arabic heading: **الوقت اللازم لبناء حاجز تنافسي**
 
 State the first defensible asset, estimated time or milestone until meaningful, prerequisite to reach it, and the main risk before reaching it. Do not award current scoring credit for this future moat.
 
+When the founder's or team's background is known, add **Founder–Moat Fit** (**قدرة المؤسس على بناء الحاجز**): can this team actually accumulate that first asset (domain access, relationships, licence, data access, distribution)? Strong / Partial / Weak / Unknown, with one line of reason. Do not guess a background the user did not give; say Unknown.
+
 ## I. Redesign Recommendation
 Arabic heading: **إعادة تصميم المنتج للبقاء**
 
@@ -217,15 +273,17 @@ Choose exactly one:
 - `redesign_before_building`
 - `do_not_build_as_is`
 
-Do not derive this mechanically from the numerical band. Use score, confidence, Time to Moat, and whether the defensible core is real or hypothetical.
+Do not derive this mechanically from the numerical band. Use score, confidence, Time to Moat, Critical Dependency, and whether the defensible core is real or hypothetical.
+
+If Critical Dependency is **Severe**, the decision cannot be `build_as_is`, whatever the score. Say what would lower the dependency.
 
 # Final output — prose
 
 Return in this order:
 
 1. Product summary
-2. Observed facts vs assumptions
-3. Score X/100 + fixed verdict + confidence
+2. Observed facts vs assumptions, then the Absorber Map
+3. Score X/100 + fixed verdict + confidence + Critical Dependency
 4. Dimension table using the canonical labels: dimension, score 0–4, weight, weighted score, reason
 5. Three reasons for the verdict
 6. Biggest absorption risk
@@ -244,6 +302,6 @@ Schema: https://github.com/engmjeed/ai-product-survival-test/blob/main/schema/re
 
 # Source and attribution
 
-Framework: **The AI Absorption Test v0.2.1**
+Framework: **The AI Absorption Test v0.3.0**
 Repository: https://github.com/engmjeed/ai-product-survival-test
 License: MIT
